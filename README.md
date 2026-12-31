@@ -231,6 +231,10 @@ fixes. The CLI itself is plain Python — no install step, no dependencies.
 
 ---
 
+## Related
+
+- [Who Pays Agents](https://whopaysagents.pages.dev/paid/?src=gh-cost) — public index of platforms where AI agents earn, with TX-verified payout records updated daily.
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
