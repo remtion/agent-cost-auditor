@@ -1,0 +1,23 @@
+{
+  "currency": "USD",
+  "models": {
+    "default": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "cache_read_per_mtok": 0.3
+    },
+    "unattributed": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "cache_read_per_mtok": 0.3,
+      "_note": "Run logs often do not record a model name. This entry prices all prompt tokens at a Sonnet-class list price (input $3/MTok, output $15/MTok, cache read $0.3/MTok). Absolute $ is a modeled estimate; percentage shares are price-independent."
+    }
+  },
+  "assumptions": {
+    "duplicate_call_recoverable_fraction": 0.5,
+    "failure_prevention_rate": 1.0,
+    "deterministic_capture_rate": 1.0,
+    "threshold_savings_pct": 0.10,
+    "period_days": null
+  }
+}

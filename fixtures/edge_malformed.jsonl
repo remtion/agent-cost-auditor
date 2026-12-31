@@ -1,0 +1,4 @@
+{"run_id":"ok-1","timestamp":"2026-02-01T00:00:00Z","agent":"a","task":"t1","model":"model-a","status":"success","duration_ms":1000,"cost_usd":1.0,"no_op":false}
+{this is not valid json
+[1, 2, 3]
+{"run_id":"ok-2","timestamp":"2026-02-02T00:00:00Z","agent":"a","task":"t2","model":"model-a","status":"failed","duration_ms":1000,"cost_usd":0.5}

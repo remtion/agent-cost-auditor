@@ -1,0 +1,2 @@
+{"run_id":"ce-1","timestamp":"2026-04-01T00:00:00Z","agent":"clean","task":"t1","model":"model-a","status":"success","duration_ms":1000,"cost_usd":10.0,"tool_calls":2,"tool_call_fingerprints":["k1","k2"],"output_fingerprint":"unique-fp-1"}
+{"run_id":"ce-2","timestamp":"2026-04-02T00:00:00Z","agent":"clean","task":"t2","model":"model-a","status":"success","duration_ms":1000,"cost_usd":10.0,"tool_calls":2,"tool_call_fingerprints":["k3","k4"],"output_fingerprint":"unique-fp-2"}

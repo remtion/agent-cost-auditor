@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0",
+  "kind": "holdout_validation_42d_7d",
+  "generated_at": "2026-12-31T02:05:06Z",
+  "source": {
+    "input": "internal-baseline.jsonl",
+    "records": 2746,
+    "input_stats": {
+      "total_lines": 2746,
+      "malformed_lines": 0,
+      "non_object_lines": 0
+    },
+    "warnings": [],
+    "snapshot_start": "2026-11-12T00:00:13Z",
+    "snapshot_end": "2026-12-31T00:31:57Z",
+    "snapshot_days": 49.022,
+    "split_at": "2026-12-24T00:00:13Z",
+    "baseline_days_nominal": 42.0,
+    "holdout_days_actual": 7.022,
+    "baseline_records": 1726,
+    "holdout_records": 1020
+  },
+  "baseline_42d": {
+    "period": {
+      "start": "2026-11-12T00:00:13Z",
+      "end": "2026-12-23T23:59:47Z",
+      "days": 41.9997,
+      "monthly_factor": 0.7143
+    },
+    "runs": {
+      "total": 1726,
+      "scheduled": 942,
+      "handoff": 784,
+      "scheduled_measured_tokens": 898,
+      "scheduled_zero_token": 44,
+      "scheduled_no_op": 603,
+      "scheduled_substantive": 223,
+      "scheduled_delegated_parent": 116,
+      "scheduled_no_op_rate_pct": 64.01,
+      "all_runs_no_op_rate_pct": 34.94,
+      "handoff_status": {
+        "success": 775,
+        "canceled": 9
+      }
+    },
+    "tokens": {
+      "scheduled_prompt_tokens": 476588079.0,
+      "scheduled_reasoning_tokens": 509966.0,
+      "no_op_prompt_tokens": 287194953.0,
+      "no_op_reasoning_tokens": 239970.0,
+      "no_op_share_of_scheduled_prompt_pct": 60.26
+    },
+    "tool_calls": {
+      "total": 83822,
+      "duplicate": 14618,
+      "duplicate_share_pct": 17.44
+    },
+    "potential_savings": {
+      "label": "potential savings (estimate, not guaranteed)",
+      "deterministic_script_usd_period": 865.18,
+      "deterministic_script_usd_monthly": 617.99,
+      "duplicate_work_usd_monthly": 27.76,
+      "failures_usd_monthly": 0.0,
+      "total_usd_monthly": 645.76,
+      "modeled_scheduled_cost_usd_period": 1437.41,
+      "modeled_scheduled_cost_usd_monthly": 1026.73,
+      "savings_share_of_modeled_scheduled_cost_pct": 62.89,
+      "meets_10pct_threshold": true,
+      "assumption_deterministic_capture_rate": 1.0,
+      "assumption_duplicate_call_recoverable_fraction": 0.5
+    },
+    "gates": [
+      {
+        "gate": "none",
+        "runs": 447,
+        "no_op_runs": 302,
+        "no_op_rate_pct": 67.56,
+        "no_op_cost_share_pct": 63.47
+      },
+      {
+        "gate": "check.sh",
+        "runs": 495,
+        "no_op_runs": 301,
+        "no_op_rate_pct": 60.81,
+        "no_op_cost_share_pct": 56.94
+      },
+      {
+        "gate": "n/a",
+        "runs": 784,
+        "no_op_runs": 0,
+        "no_op_rate_pct": 0.0,
+        "no_op_cost_share_pct": 0.0
+      }
+    ],
+    "top_noop_tasks": [
+      {
+        "task": "task-e2db3451",
+        "runs": 256,
+        "no_op_runs": 215,
+        "no_op_rate_pct": 83.98,
+        "no_op_tokens_in": 90262701.0,
+        "gate": "check.sh"
+      },
+      {
+        "task": "task-9ba47583",
+        "runs": 180,
+        "no_op_runs": 40,
+        "no_op_rate_pct": 22.22,
+        "no_op_tokens_in": 27092950.0,
+        "gate": "check.sh"
+      },
+      {
+        "task": "task-fb115ff3",
+        "runs": 46,
+        "no_op_runs": 37,
+        "no_op_rate_pct": 80.43,
+        "no_op_tokens_in": 24646033.0,
+        "gate": "none"
+      },
+      {
+        "task": "task-efca79ed",
+        "runs": 32,
+        "no_op_runs": 31,
+        "no_op_rate_pct": 96.88,
+        "no_op_tokens_in": 13069620.0,
+        "gate": "check.sh"
+      },
+      {
+        "task": "task-b89a934c",
+        "runs": 37,
+        "no_op_runs": 25,
+        "no_op_rate_pct": 67.57,
+        "no_op_tokens_in": 11274421.0,
+        "gate": "none"
+      }
+    ],
+    "top_fixes": [
+      {
+        "rank": 1,
+        "category": "deterministic_script",
+        "target": "task-e2db3451",
+        "title": "Tighten the existing check.sh gate for task 'task-e2db3451'",
+        "action": "The gate already exists but still lets no-op runs through. Make it compare against persisted state (last-seen id/hash) and stay quiet when nothing changed.",
+        "monthly_savings_usd": 193.78,
+        "share_of_cost_pct": 18.87,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 2,
+        "category": "deterministic_script",
+        "target": "task-9ba47583",
+        "title": "Tighten the existing check.sh gate for task 'task-9ba47583'",
+        "action": "The gate already exists but still lets no-op runs through. Make it compare against persisted state (last-seen id/hash) and stay quiet when nothing changed.",
+        "monthly_savings_usd": 58.39,
+        "share_of_cost_pct": 5.69,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 3,
+        "category": "deterministic_script",
+        "target": "task-fb115ff3",
+        "title": "Add a deterministic pre-check gate for task 'task-fb115ff3'",
+        "action": "Move the 'is there anything new?' check into a check.sh / rule that exits non-zero only on a real change, so the agent is woken only when there is something to report.",
+        "monthly_savings_usd": 53.02,
+        "share_of_cost_pct": 5.16,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 4,
+        "category": "deterministic_script",
+        "target": "task-efca79ed",
+        "title": "Tighten the existing check.sh gate for task 'task-efca79ed'",
+        "action": "The gate already exists but still lets no-op runs through. Make it compare against persisted state (last-seen id/hash) and stay quiet when nothing changed.",
+        "monthly_savings_usd": 28.09,
+        "share_of_cost_pct": 2.74,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 5,
+        "category": "duplicate_work",
+        "target": "main-agent",
+        "title": "Suppress repeated tool calls in agent 'main-agent'",
+        "action": "Memoize repeated identical tool calls inside a run (same fingerprint => reuse the first result) and dedupe re-reads of unchanged files.",
+        "monthly_savings_usd": 27.76,
+        "share_of_cost_pct": 2.7,
+        "confidence": "estimated (recoverable fraction assumption)"
+      }
+    ]
+  },
+  "holdout_7d": {
+    "period": {
+      "start": "2026-12-24T00:06:38Z",
+      "end": "2026-12-31T00:31:57Z",
+      "days": 7.0176,
+      "monthly_factor": 4.275
+    },
+    "runs": {
+      "total": 1020,
+      "scheduled": 717,
+      "handoff": 303,
+      "scheduled_measured_tokens": 695,
+      "scheduled_zero_token": 22,
+      "scheduled_no_op": 538,
+      "scheduled_substantive": 150,
+      "scheduled_delegated_parent": 29,
+      "scheduled_no_op_rate_pct": 75.03,
+      "all_runs_no_op_rate_pct": 52.75,
+      "handoff_status": {
+        "success": 300,
+        "canceled": 2,
+        "failed": 1
+      }
+    },
+    "tokens": {
+      "scheduled_prompt_tokens": 335492255.0,
+      "scheduled_reasoning_tokens": 162148.0,
+      "no_op_prompt_tokens": 224869040.0,
+      "no_op_reasoning_tokens": 84109.0,
+      "no_op_share_of_scheduled_prompt_pct": 67.03
+    },
+    "tool_calls": {
+      "total": 42109,
+      "duplicate": 3632,
+      "duplicate_share_pct": 8.63
+    },
+    "potential_savings": {
+      "label": "potential savings (estimate, not guaranteed)",
+      "deterministic_script_usd_period": 675.87,
+      "deterministic_script_usd_monthly": 2889.32,
+      "duplicate_work_usd_monthly": 48.48,
+      "failures_usd_monthly": 0.0,
+      "total_usd_monthly": 2937.8,
+      "modeled_scheduled_cost_usd_period": 1008.91,
+      "modeled_scheduled_cost_usd_monthly": 4313.06,
+      "savings_share_of_modeled_scheduled_cost_pct": 68.11,
+      "meets_10pct_threshold": true,
+      "assumption_deterministic_capture_rate": 1.0,
+      "assumption_duplicate_call_recoverable_fraction": 0.5
+    },
+    "gates": [
+      {
+        "gate": "check.sh",
+        "runs": 564,
+        "no_op_runs": 451,
+        "no_op_rate_pct": 79.96,
+        "no_op_cost_share_pct": 73.19
+      },
+      {
+        "gate": "none",
+        "runs": 153,
+        "no_op_runs": 87,
+        "no_op_rate_pct": 56.86,
+        "no_op_cost_share_pct": 53.51
+      },
+      {
+        "gate": "n/a",
+        "runs": 303,
+        "no_op_runs": 0,
+        "no_op_rate_pct": 0.0,
+        "no_op_cost_share_pct": 0.0
+      }
+    ],
+    "top_noop_tasks": [
+      {
+        "task": "task-e2db3451",
+        "runs": 465,
+        "no_op_runs": 419,
+        "no_op_rate_pct": 90.11,
+        "no_op_tokens_in": 156433564.0,
+        "gate": "check.sh"
+      },
+      {
+        "task": "task-fb115ff3",
+        "runs": 22,
+        "no_op_runs": 18,
+        "no_op_rate_pct": 81.82,
+        "no_op_tokens_in": 11515566.0,
+        "gate": "none"
+      },
+      {
+        "task": "task-f5eb9165",
+        "runs": 14,
+        "no_op_runs": 13,
+        "no_op_rate_pct": 92.86,
+        "no_op_tokens_in": 7657180.0,
+        "gate": "none"
+      },
+      {
+        "task": "task-032347db",
+        "runs": 24,
+        "no_op_runs": 15,
+        "no_op_rate_pct": 62.5,
+        "no_op_tokens_in": 7653669.0,
+        "gate": "none"
+      },
+      {
+        "task": "task-9ba47583",
+        "runs": 72,
+        "no_op_runs": 20,
+        "no_op_rate_pct": 27.78,
+        "no_op_tokens_in": 7534932.0,
+        "gate": "check.sh"
+      }
+    ],
+    "top_fixes": [
+      {
+        "rank": 1,
+        "category": "deterministic_script",
+        "target": "task-e2db3451",
+        "title": "Tighten the existing check.sh gate for task 'task-e2db3451'",
+        "action": "The gate already exists but still lets no-op runs through. Make it compare against persisted state (last-seen id/hash) and stay quiet when nothing changed.",
+        "monthly_savings_usd": 2009.86,
+        "share_of_cost_pct": 46.6,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 2,
+        "category": "deterministic_script",
+        "target": "task-fb115ff3",
+        "title": "Add a deterministic pre-check gate for task 'task-fb115ff3'",
+        "action": "Move the 'is there anything new?' check into a check.sh / rule that exits non-zero only on a real change, so the agent is woken only when there is something to report.",
+        "monthly_savings_usd": 148.06,
+        "share_of_cost_pct": 3.43,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 3,
+        "category": "deterministic_script",
+        "target": "task-f5eb9165",
+        "title": "Add a deterministic pre-check gate for task 'task-f5eb9165'",
+        "action": "Move the 'is there anything new?' check into a check.sh / rule that exits non-zero only on a real change, so the agent is woken only when there is something to report.",
+        "monthly_savings_usd": 98.36,
+        "share_of_cost_pct": 2.28,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 4,
+        "category": "deterministic_script",
+        "target": "task-032347db",
+        "title": "Add a deterministic pre-check gate for task 'task-032347db'",
+        "action": "Move the 'is there anything new?' check into a check.sh / rule that exits non-zero only on a real change, so the agent is woken only when there is something to report.",
+        "monthly_savings_usd": 98.35,
+        "share_of_cost_pct": 2.28,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      },
+      {
+        "rank": 5,
+        "category": "deterministic_script",
+        "target": "task-9ba47583",
+        "title": "Tighten the existing check.sh gate for task 'task-9ba47583'",
+        "action": "The gate already exists but still lets no-op runs through. Make it compare against persisted state (last-seen id/hash) and stay quiet when nothing changed.",
+        "monthly_savings_usd": 97.01,
+        "share_of_cost_pct": 2.25,
+        "confidence": "measured no-op cost; gate capture is an assumption"
+      }
+    ]
+  },
+  "comparison": {
+    "baseline_no_op_rate_pct": 64.01,
+    "holdout_no_op_rate_pct": 75.03,
+    "no_op_rate_delta_pp": 11.02,
+    "baseline_no_op_token_share_pct": 60.26,
+    "holdout_no_op_token_share_pct": 67.03,
+    "no_op_token_share_delta_pp": 6.77,
+    "baseline_savings_share_pct": 62.89,
+    "holdout_savings_share_pct": 68.11,
+    "holdout_meets_10pct_threshold": true,
+    "holdout_confirms_baseline_signal": true
+  },
+  "detection_latency_limits": {
+    "definition": "Observed wake-to-wake interval of scheduled runs (minutes). An event that arrives just after a wake is seen at the next wake/check, so the p95 inter-run gap is the p95 detection-latency limit of the current cadence.",
+    "baseline_all_scheduled": {
+      "gaps": 941,
+      "p50_min": 26.0,
+      "p90_min": 120.1,
+      "p95_min": 240.2,
+      "max_min": 1290.2
+    },
+    "holdout_all_scheduled": {
+      "gaps": 716,
+      "p50_min": 14.6,
+      "p90_min": 30.0,
+      "p95_min": 30.0,
+      "max_min": 387.3
+    },
+    "top_tasks": {
+      "task-e2db3451": {
+        "baseline": {
+          "gaps": 255,
+          "p50_min": 30.0,
+          "p90_min": 60.0,
+          "p95_min": 60.1,
+          "max_min": 449.9
+        },
+        "holdout": {
+          "gaps": 464,
+          "p50_min": 15.0,
+          "p90_min": 30.0,
+          "p95_min": 30.0,
+          "max_min": 390.0
+        }
+      },
+      "task-fb115ff3": {
+        "baseline": {
+          "gaps": 45,
+          "p50_min": 360.0,
+          "p90_min": 720.0,
+          "p95_min": 720.0,
+          "max_min": 1080.0
+        },
+        "holdout": {
+          "gaps": 21,
+          "p50_min": 360.0,
+          "p90_min": 720.0,
+          "p95_min": 720.0,
+          "max_min": 1440.0
+        }
+      },
+      "task-9ba47583": {
+        "baseline": {
+          "gaps": 179,
+          "p50_min": 119.9,
+          "p90_min": 120.2,
+          "p95_min": 240.0,
+          "max_min": 960.0
+        },
+        "holdout": {
+          "gaps": 71,
+          "p50_min": 120.0,
+          "p90_min": 120.0,
+          "p95_min": 240.0,
+          "max_min": 480.0
+        }
+      }
+    }
+  },
+  "missed_event_risk_checklist": [
+    {
+      "id": "R1_silent_but_productive_runs",
+      "risk": "The no-op label is structural (no substantive report line, no spawned handoff). A run that silently did real work (e.g. posted a reply, edited notes) is still labelled no-op; gating it away would miss that work.",
+      "holdout_exposure": {
+        "scheduled_no_op_runs": 538,
+        "of_which_gate_check_sh": 451,
+        "of_which_gate_none": 87,
+        "share_of_holdout_scheduled_runs_pct": 75.03
+      },
+      "mitigation": "Tighten only gates whose wake condition provably re-fires on unchanged state (content-aware checks). Leave tasks with semantic silent runs (research loops, supervision replies) unchanged.",
+      "residual": "Medium for any blanket tightening; low when only state-diffing gates are tightened."
+    },
+    {
+      "id": "R2_delayed_human_or_direct_request",
+      "risk": "Batching routine agent chatter delays a message that actually needs a person's decision.",
+      "holdout_exposure": {
+        "substantive_scheduled_runs_that_must_keep_waking": 150,
+        "share_of_holdout_scheduled_runs_pct": 20.92
+      },
+      "mitigation": "Immediate path (no batching) for human-typed messages and for explicit approval/decision/urgent wording; batching only for routine agent-to-agent reports; nothing is marked read while batched, so no message is lost.",
+      "residual": "Low; worst-case latency for a non-matching routine report equals the batch window (2h) plus the check cadence (15m)."
+    },
+    {
+      "id": "R3_unmeasured_handoff_cost",
+      "risk": "Handoff (subagent) runs carry no recorded token usage, so savings exclude that layer and its share of total spend is unknown.",
+      "holdout_exposure": {
+        "handoff_runs": 303,
+        "handoff_canceled": 2,
+        "handoff_failed": 1
+      },
+      "mitigation": "Report savings only on the measured scheduled layer; state the unmeasured layer explicitly.",
+      "residual": "Absolute total savings could be understated."
+    },
+    {
+      "id": "R4_zero_token_and_unpriced_runs",
+      "risk": "Zero-token and unmeasured runs are counted but never priced, so capture-rate assumptions can overstate savings.",
+      "holdout_exposure": {
+        "scheduled_zero_token_runs": 22,
+        "scheduled_measured_tokens_runs": 695
+      },
+      "mitigation": "Expose the capture-rate assumption in the report (default 1.0) and show a conservative sensitivity (0.5) alongside.",
+      "residual": "Directly proportional to the capture-rate assumption."
+    },
+    {
+      "id": "R5_model_price_assumption",
+      "risk": "No model name is recorded in the logs; all tokens are priced at one list price, so USD figures are modeled, not invoiced.",
+      "holdout_exposure": {
+        "priced_models": 1,
+        "list_price_input_per_mtok": 3.0
+      },
+      "mitigation": "Lead with price-independent ratios (no-op share of runs / tokens); label USD as potential.",
+      "residual": "USD magnitude varies with the real model; ratios do not."
+    },
+    {
+      "id": "R6_short_window_extrapolation",
+      "risk": "Holdout is ~7 days; monthly projections multiply the observed window linearly.",
+      "holdout_exposure": {
+        "holdout_days": 7.0176,
+        "monthly_factor": 4.275
+      },
+      "mitigation": "Validate on a disjoint window and report both windows; quote the holdout window's own monthly factor.",
+      "residual": "Seasonality or a policy change can move the rate."
+    }
+  ],
+  "pricing_assumptions": {
+    "currency": "USD",
+    "note": "Logs record no model name; all prompt tokens priced at one list price. USD = modeled estimate; ratios are price-independent.",
+    "models": {
+      "default": {
+        "input_per_mtok": 3.0,
+        "output_per_mtok": 15.0,
+        "cache_read_per_mtok": 0.3
+      },
+      "unattributed": {
+        "input_per_mtok": 3.0,
+        "output_per_mtok": 15.0,
+        "cache_read_per_mtok": 0.3
+      }
+    },
+    "assumptions": {
+      "duplicate_call_recoverable_fraction": 0.5,
+      "failure_prevention_rate": 1.0,
+      "deterministic_capture_rate": 1.0,
+      "threshold_savings_pct": 0.1,
+      "period_days": null
+    },
+    "savings_label": "potential savings (estimate, not guaranteed)"
+  }
+}
